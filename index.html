@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="MZA Codex">
+<meta name="theme-color" content="#111317">
+<title>Onda Verde Mendoza · Codex</title>
+<style>body{margin:0;height:100vh;display:grid;place-items:center;background:#111317;color:#9aa4af;font:16px system-ui,sans-serif}</style>
+</head>
+<body>
+<p id="m">Cargando la última versión…</p>
+<script>
+/* Abre siempre la versión más nueva de app.html: pide a GitHub el último commit
+   y carga ese archivo exacto, así el caché de githack nunca deja una versión vieja. */
+(async()=>{
+  const base='https://raw.githack.com/lautarocroce/onda-verde-mendoza-codex/';
+  let ref='main';
+  try{
+    const ctl=new AbortController();setTimeout(()=>ctl.abort(),5000);
+    const r=await fetch('https://api.github.com/repos/lautarocroce/onda-verde-mendoza-codex/commits/main',{headers:{Accept:'application/vnd.github+json'},signal:ctl.signal,cache:'no-store'});
+    if(r.ok){const j=await r.json();if(/^[0-9a-f]{40}$/.test(j.sha))ref=j.sha}
+  }catch(e){}
+  location.replace(base+ref+'/app.html');
+})();
+</script>
+</body>
+</html>
